@@ -12,7 +12,10 @@ The pipeline must process any customer enquiry email through 4 sequential AI age
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ "Dark Industrial Precision" design — glassmorphism, agent-colored glows, near-black theme — Phase 1
+- ✓ Three.js neural network particle background (react-three/fiber) — Phase 1
+- ✓ Two-column desktop layout (35% input / 65% pipeline), single-column mobile — Phase 1
+- ✓ Header with NSP Cases branding and "Built by Harshit Baldota" — Phase 1
 
 ### Active
 
@@ -20,14 +23,11 @@ The pipeline must process any customer enquiry email through 4 sequential AI age
 - [ ] Each agent produces structured JSON output with strict schemas
 - [ ] Groq API integration (Llama 3.3 70B, free tier, JSON mode)
 - [ ] Real-time pipeline visualization with per-agent status (waiting/processing/complete/error)
-- [ ] "Dark Industrial Precision" design — glassmorphism, agent-colored glows, near-black theme
-- [ ] Three.js neural network particle background (react-three/fiber)
 - [ ] Framer Motion animations — typing effect, pulsing glows, staggered reveals
 - [ ] 4 sample enquiry emails (DJ, Medical, Film, Vague) as selectable tabs
 - [ ] Animated pipeline connection line that fills progressively as agents complete
 - [ ] Confidence score ring (SVG circular progress) and complexity gauge
 - [ ] Final report section with syntax-highlighted JSON, copy buttons, timing stats
-- [ ] Two-column desktop layout (35% input / 65% pipeline), single-column mobile
 - [ ] Mobile responsive (reduced particles, simplified animations below 768px)
 - [ ] Error handling with red error state and retry button per agent card
 - [ ] 500ms artificial delay between agents so users can see the orchestration
@@ -74,6 +74,9 @@ The pipeline must process any customer enquiry email through 4 sequential AI age
 | React + Vite over Next.js | No SSR/SSG needed, lighter weight for a single-page demo | — Pending |
 | Sequential agent chaining (not parallel) | Each agent needs previous agent's output; visual storytelling of orchestration | — Pending |
 | 500ms artificial delay between agents | Groq is too fast — users need to see the pipeline stages processing | — Pending |
+| Tailwind extend (not CSS vars) for theme | Simpler setup, direct class usage, consistent with Tailwind patterns | Validated P1 |
+| Google Fonts via CDN preconnect | Fast loading, no bundling overhead, standard web approach | Validated P1 |
+| R3F events={undefined} | Disables raycasting for mobile safety — canvas behind content | Validated P1 |
 
 ---
-*Last updated: 2026-04-15 after initialization*
+*Last updated: 2026-04-15 after Phase 1 (Foundation & Shell)*
