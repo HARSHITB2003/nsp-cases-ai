@@ -41,11 +41,11 @@ Plans:
   2. All 4 agents execute sequentially — each receives previous agents' outputs as context — and produce valid structured JSON
   3. Groq API calls use Llama 3.3 70B with JSON mode, API key from environment variable (never hardcoded)
   4. On agent failure, retry logic fires up to 3 times with backoff; rate limit errors show a user-facing cooldown message
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: Groq client, agent functions, and Zustand pipeline store
-- [ ] 02-02: Sample emails, UI integration, and error handling
+- [ ] 02-01-PLAN.md — Groq client, agent types, 4 agent functions, Zustand pipeline store, sample emails
+- [ ] 02-02-PLAN.md — Sample email tabs, agent cards UI, pipeline panel, App.tsx wiring, error/rate-limit UI
 
 ### Phase 3: Visualization & Animations
 **Goal**: User can watch the pipeline orchestration in real-time with animated agent cards, connection lines, gauges, and smooth transitions
