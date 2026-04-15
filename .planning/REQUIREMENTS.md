@@ -8,8 +8,8 @@
 ### Pipeline Core
 
 - [x] **PIPE-01**: User can paste or type a customer enquiry email into the input textarea
-- [ ] **PIPE-02**: User can select from 4 pre-built sample enquiry emails (DJ, Medical, Film, Vague) via tabs
-- [ ] **PIPE-03**: User can click "Run Pipeline" to start the 4-agent sequential processing
+- [x] **PIPE-02**: User can select from 4 pre-built sample enquiry emails (DJ, Medical, Film, Vague) via tabs
+- [x] **PIPE-03**: User can click "Run Pipeline" to start the 4-agent sequential processing
 - [x] **PIPE-04**: Agent 1 (Email Parser) extracts structured data from the enquiry email into JSON
 - [x] **PIPE-05**: Agent 2 (Product Specialist) analyses parsed data and recommends case specifications
 - [x] **PIPE-06**: Agent 3 (Complexity Estimator) scores manufacturing complexity and estimates build time/cost
@@ -24,7 +24,7 @@
 - [x] **AI-03**: API key loaded from VITE_GROQ_API_KEY environment variable (never hardcoded)
 - [x] **AI-04**: Retry logic (max 3 attempts) on agent failures with exponential backoff
 - [x] **AI-05**: JSON response validation after parsing (check required fields exist)
-- [ ] **AI-06**: Graceful handling of Groq 429 rate limit errors with user-facing cooldown message
+- [x] **AI-06**: Graceful handling of Groq 429 rate limit errors with user-facing cooldown message
 
 ### Pipeline Visualization
 
@@ -115,8 +115,8 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | PIPE-01 | Phase 1 | Pending |
-| PIPE-02 | Phase 2 | Pending |
-| PIPE-03 | Phase 2 | Pending |
+| PIPE-02 | Phase 2 | Complete |
+| PIPE-03 | Phase 2 | Complete |
 | PIPE-04 | Phase 2 | Complete |
 | PIPE-05 | Phase 2 | Complete |
 | PIPE-06 | Phase 2 | Complete |
@@ -128,7 +128,7 @@
 | AI-03 | Phase 2 | Complete |
 | AI-04 | Phase 2 | Complete |
 | AI-05 | Phase 2 | Complete |
-| AI-06 | Phase 2 | Pending |
+| AI-06 | Phase 2 | Complete |
 | VIZ-01 | Phase 3 | Pending |
 | VIZ-02 | Phase 3 | Pending |
 | VIZ-03 | Phase 3 | Pending |
