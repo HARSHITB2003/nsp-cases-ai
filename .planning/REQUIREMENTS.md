@@ -10,20 +10,20 @@
 - [x] **PIPE-01**: User can paste or type a customer enquiry email into the input textarea
 - [ ] **PIPE-02**: User can select from 4 pre-built sample enquiry emails (DJ, Medical, Film, Vague) via tabs
 - [ ] **PIPE-03**: User can click "Run Pipeline" to start the 4-agent sequential processing
-- [ ] **PIPE-04**: Agent 1 (Email Parser) extracts structured data from the enquiry email into JSON
-- [ ] **PIPE-05**: Agent 2 (Product Specialist) analyses parsed data and recommends case specifications
-- [ ] **PIPE-06**: Agent 3 (Complexity Estimator) scores manufacturing complexity and estimates build time/cost
-- [ ] **PIPE-07**: Agent 4 (Response Drafter) generates a professional reply email based on all previous agent outputs
-- [ ] **PIPE-08**: Each agent receives the output of all previous agents as context (sequential chaining)
+- [x] **PIPE-04**: Agent 1 (Email Parser) extracts structured data from the enquiry email into JSON
+- [x] **PIPE-05**: Agent 2 (Product Specialist) analyses parsed data and recommends case specifications
+- [x] **PIPE-06**: Agent 3 (Complexity Estimator) scores manufacturing complexity and estimates build time/cost
+- [x] **PIPE-07**: Agent 4 (Response Drafter) generates a professional reply email based on all previous agent outputs
+- [x] **PIPE-08**: Each agent receives the output of all previous agents as context (sequential chaining)
 - [ ] **PIPE-09**: 500ms artificial delay between agents so the user can observe each stage processing
 
 ### AI Integration
 
-- [ ] **AI-01**: Groq API integration using Llama 3.3 70B model with JSON response mode
-- [ ] **AI-02**: Each agent has a domain-specific system prompt with strict JSON output schema
-- [ ] **AI-03**: API key loaded from VITE_GROQ_API_KEY environment variable (never hardcoded)
-- [ ] **AI-04**: Retry logic (max 3 attempts) on agent failures with exponential backoff
-- [ ] **AI-05**: JSON response validation after parsing (check required fields exist)
+- [x] **AI-01**: Groq API integration using Llama 3.3 70B model with JSON response mode
+- [x] **AI-02**: Each agent has a domain-specific system prompt with strict JSON output schema
+- [x] **AI-03**: API key loaded from VITE_GROQ_API_KEY environment variable (never hardcoded)
+- [x] **AI-04**: Retry logic (max 3 attempts) on agent failures with exponential backoff
+- [x] **AI-05**: JSON response validation after parsing (check required fields exist)
 - [ ] **AI-06**: Graceful handling of Groq 429 rate limit errors with user-facing cooldown message
 
 ### Pipeline Visualization
@@ -117,17 +117,17 @@
 | PIPE-01 | Phase 1 | Pending |
 | PIPE-02 | Phase 2 | Pending |
 | PIPE-03 | Phase 2 | Pending |
-| PIPE-04 | Phase 2 | Pending |
-| PIPE-05 | Phase 2 | Pending |
-| PIPE-06 | Phase 2 | Pending |
-| PIPE-07 | Phase 2 | Pending |
-| PIPE-08 | Phase 2 | Pending |
+| PIPE-04 | Phase 2 | Complete |
+| PIPE-05 | Phase 2 | Complete |
+| PIPE-06 | Phase 2 | Complete |
+| PIPE-07 | Phase 2 | Complete |
+| PIPE-08 | Phase 2 | Complete |
 | PIPE-09 | Phase 3 | Pending |
-| AI-01 | Phase 2 | Pending |
-| AI-02 | Phase 2 | Pending |
-| AI-03 | Phase 2 | Pending |
-| AI-04 | Phase 2 | Pending |
-| AI-05 | Phase 2 | Pending |
+| AI-01 | Phase 2 | Complete |
+| AI-02 | Phase 2 | Complete |
+| AI-03 | Phase 2 | Complete |
+| AI-04 | Phase 2 | Complete |
+| AI-05 | Phase 2 | Complete |
 | AI-06 | Phase 2 | Pending |
 | VIZ-01 | Phase 3 | Pending |
 | VIZ-02 | Phase 3 | Pending |

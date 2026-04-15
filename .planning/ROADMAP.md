@@ -85,6 +85,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|---------------|--------|-----------|
 | 1. Foundation & Shell | 1/2 | In progress | - |
-| 2. AI Pipeline | 0/2 | Not started | - |
+| 2. AI Pipeline | 1/2 | In Progress|  |
 | 3. Visualization & Animations | 0/2 | Not started | - |
 | 4. Results, Polish & Ship | 0/2 | Not started | - |
