@@ -48,10 +48,10 @@
 
 ### Three.js Background
 
-- [ ] **3D-01**: Floating particle mesh background using @react-three/fiber — connected dots like a neural network
-- [ ] **3D-02**: Particles in dark cyan/blue (rgba(0, 229, 255, 0.15)), slow sinusoidal drift, connection lines when particles are within threshold distance
-- [ ] **3D-03**: Max 150 particles on desktop, 50 on mobile for performance
-- [ ] **3D-04**: Canvas set to pointer-events: none with R3F event system disabled (prevents mobile scroll blocking)
+- [x] **3D-01**: Floating particle mesh background using @react-three/fiber — connected dots like a neural network
+- [x] **3D-02**: Particles in dark cyan/blue (rgba(0, 229, 255, 0.15)), slow sinusoidal drift, connection lines when particles are within threshold distance
+- [x] **3D-03**: Max 150 particles on desktop, 50 on mobile for performance
+- [x] **3D-04**: Canvas set to pointer-events: none with R3F event system disabled (prevents mobile scroll blocking)
 
 ### Animations
 
@@ -143,10 +143,10 @@
 | UI-04 | Phase 1 | Pending |
 | UI-05 | Phase 1 | Pending |
 | UI-06 | Phase 1 | Pending |
-| 3D-01 | Phase 1 | Pending |
-| 3D-02 | Phase 1 | Pending |
-| 3D-03 | Phase 1 | Pending |
-| 3D-04 | Phase 1 | Pending |
+| 3D-01 | Phase 1 | Complete |
+| 3D-02 | Phase 1 | Complete |
+| 3D-03 | Phase 1 | Complete |
+| 3D-04 | Phase 1 | Complete |
 | ANIM-01 | Phase 3 | Pending |
 | ANIM-02 | Phase 3 | Pending |
 | ANIM-03 | Phase 3 | Pending |
