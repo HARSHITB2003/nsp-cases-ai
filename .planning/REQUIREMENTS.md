@@ -7,7 +7,7 @@
 
 ### Pipeline Core
 
-- [ ] **PIPE-01**: User can paste or type a customer enquiry email into the input textarea
+- [x] **PIPE-01**: User can paste or type a customer enquiry email into the input textarea
 - [ ] **PIPE-02**: User can select from 4 pre-built sample enquiry emails (DJ, Medical, Film, Vague) via tabs
 - [ ] **PIPE-03**: User can click "Run Pipeline" to start the 4-agent sequential processing
 - [ ] **PIPE-04**: Agent 1 (Email Parser) extracts structured data from the enquiry email into JSON
@@ -39,12 +39,12 @@
 
 ### Design & Theme
 
-- [ ] **UI-01**: "Dark Industrial Precision" theme — near-black background (#0a0a0f), glassmorphism cards (#12121a with backdrop-blur)
-- [ ] **UI-02**: JetBrains Mono for headings/code, Outfit for body text (Google Fonts)
-- [ ] **UI-03**: Header with "NSP CASES" branding (NSP in cyan, CASES in white), "AI Enquiry Orchestrator" subtitle, "Built by Harshit Baldota" top-right
-- [ ] **UI-04**: "Powered by Agentic AI" with pulsing green dot indicator
-- [ ] **UI-05**: Footer: "Built by Harshit Baldota | AI Orchestration Demo for NSP Cases | 2025"
-- [ ] **UI-06**: Two-column desktop layout (35% input panel / 65% pipeline panel)
+- [x] **UI-01**: "Dark Industrial Precision" theme — near-black background (#0a0a0f), glassmorphism cards (#12121a with backdrop-blur)
+- [x] **UI-02**: JetBrains Mono for headings/code, Outfit for body text (Google Fonts)
+- [x] **UI-03**: Header with "NSP CASES" branding (NSP in cyan, CASES in white), "AI Enquiry Orchestrator" subtitle, "Built by Harshit Baldota" top-right
+- [x] **UI-04**: "Powered by Agentic AI" with pulsing green dot indicator
+- [x] **UI-05**: Footer: "Built by Harshit Baldota | AI Orchestration Demo for NSP Cases | 2025"
+- [x] **UI-06**: Two-column desktop layout (35% input panel / 65% pipeline panel)
 
 ### Three.js Background
 
@@ -72,10 +72,10 @@
 
 ### Responsive Design
 
-- [ ] **RESP-01**: Below 1024px: single-column layout (input on top, pipeline below)
+- [x] **RESP-01**: Below 1024px: single-column layout (input on top, pipeline below)
 - [ ] **RESP-02**: Below 768px: reduced Three.js particles (50), simplified animations
-- [ ] **RESP-03**: Agent cards full-width on mobile with reduced padding
-- [ ] **RESP-04**: Font sizes scale down ~15% on mobile
+- [x] **RESP-03**: Agent cards full-width on mobile with reduced padding
+- [x] **RESP-04**: Font sizes scale down ~15% on mobile
 
 ### Deployment
 
