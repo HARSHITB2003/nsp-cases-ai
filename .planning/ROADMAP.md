@@ -26,11 +26,11 @@ Build a visually impressive 4-agent AI orchestration demo for NSP Cases in 4 pha
   2. Three.js particle background renders with connected dots drifting smoothly, without blocking page scroll or touch events
   3. User can type or paste text into the email input textarea on the left panel
   4. Desktop shows two-column layout (35/65 split); below 1024px collapses to single column with appropriate mobile font sizes and card widths
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Environment setup, dependencies, and dark theme shell
-- [ ] 01-02: Three.js particle background and input panel
+- [ ] 01-01-PLAN.md — Scaffold Vite project, dark theme, layout shell, branding, input panel
+- [ ] 01-02-PLAN.md — Three.js particle background with neural network effect
 
 ### Phase 2: AI Pipeline
 **Goal**: User can run the full 4-agent pipeline end-to-end and get structured AI outputs from each agent
