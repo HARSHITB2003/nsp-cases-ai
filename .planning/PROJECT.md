@@ -16,20 +16,20 @@ The pipeline must process any customer enquiry email through 4 sequential AI age
 - ✓ Three.js neural network particle background (react-three/fiber) — Phase 1
 - ✓ Two-column desktop layout (35% input / 65% pipeline), single-column mobile — Phase 1
 - ✓ Header with NSP Cases branding and "Built by Harshit Baldota" — Phase 1
+- ✓ 4-agent sequential AI pipeline (Email Parser → Product Specialist → Complexity Estimator → Response Drafter) — Phase 2
+- ✓ Each agent produces structured JSON output with strict schemas — Phase 2
+- ✓ Groq API integration (Llama 3.3 70B, free tier, JSON mode) — Phase 2
+- ✓ Real-time pipeline visualization with per-agent status (waiting/processing/complete/error) — Phase 2
+- ✓ 4 sample enquiry emails (DJ, Medical, Film, Vague) as selectable tabs — Phase 2
+- ✓ Error handling with red error state and retry button per agent card — Phase 2
 
 ### Active
 
-- [ ] 4-agent sequential AI pipeline (Email Parser → Product Specialist → Complexity Estimator → Response Drafter)
-- [ ] Each agent produces structured JSON output with strict schemas
-- [ ] Groq API integration (Llama 3.3 70B, free tier, JSON mode)
-- [ ] Real-time pipeline visualization with per-agent status (waiting/processing/complete/error)
 - [ ] Framer Motion animations — typing effect, pulsing glows, staggered reveals
-- [ ] 4 sample enquiry emails (DJ, Medical, Film, Vague) as selectable tabs
 - [ ] Animated pipeline connection line that fills progressively as agents complete
 - [ ] Confidence score ring (SVG circular progress) and complexity gauge
 - [ ] Final report section with syntax-highlighted JSON, copy buttons, timing stats
 - [ ] Mobile responsive (reduced particles, simplified animations below 768px)
-- [ ] Error handling with red error state and retry button per agent card
 - [ ] 500ms artificial delay between agents so users can see the orchestration
 - [ ] Header with NSP Cases branding and "Built by Harshit Baldota"
 - [ ] Professional README with architecture diagram and design decisions
