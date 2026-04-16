@@ -131,6 +131,11 @@ export const usePipelineStore = create<PipelineStore>()((set, get) => ({
             endTime: Date.now(),
           }),
         });
+
+        // 500ms delay between agents for watchability (not after last agent)
+        if (i < 3) {
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
       } catch (err) {
         const error = err as Error;
 
