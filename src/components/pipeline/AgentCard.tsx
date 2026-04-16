@@ -1,54 +1,123 @@
-import { useState } from 'react'
-import type { AgentState, AgentId } from '../../services/agents/types'
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import type { AgentState, AgentId } from '../../services/agents/types';
+import { AnimatedCheckmark } from './AnimatedCheckmark';
+import { useReducedMotion, useIsMobile } from '../../hooks/useReducedMotion';
 
 interface AgentCardProps {
-  agent: AgentState
-  index: number
-  onRetry: (index: number) => void
+  agent: AgentState;
+  index: number;
+  onRetry: (index: number) => void;
 }
 
-const ACCENT_HEX: Record<AgentId, string> = {
+export const ACCENT_HEX: Record<AgentId, string> = {
   parser: '#00e5ff',
   specialist: '#a855f7',
   estimator: '#ff9f1c',
   drafter: '#00ff88',
-}
+};
 
-function getBorderStyle(status: AgentState['status'], hex: string) {
+const cardVariants = {
+  waiting: { opacity: 0.5, scale: 1 },
+  processing: { opacity: 1, scale: 1 },
+  complete: { opacity: 1, scale: 1 },
+  error: { opacity: 1, scale: 1 },
+};
+
+function getBorderClass(status: AgentState['status'], hex: string) {
   switch (status) {
     case 'waiting':
-      return { className: 'border-white/[0.06]' }
+      return { className: 'border-white/[0.03]', style: undefined };
     case 'processing':
-      return { style: { borderColor: hex + '80' } }
+      return { className: '', style: { borderColor: hex + '80' } };
     case 'complete':
-      return { style: { borderColor: hex + '4D' } }
+      return { className: '', style: { borderColor: hex + '4D' } };
     case 'error':
-      return { className: 'border-red-500/50' }
+      return { className: 'border-red-500/50', style: undefined };
   }
 }
 
 export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
-  const [expanded, setExpanded] = useState(false)
-  const hex = ACCENT_HEX[agent.id]
-  const border = getBorderStyle(agent.status, hex)
+  const [expanded, setExpanded] = useState(false);
+  const [showScanline, setShowScanline] = useState(false);
+  const [prevStatus, setPrevStatus] = useState(agent.status);
+  const reducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+  const hex = ACCENT_HEX[agent.id];
+  const border = getBorderClass(agent.status, hex);
+  const skipEffects = reducedMotion || isMobile;
+
+  // Track status transition for scanline trigger
+  useEffect(() => {
+    if (agent.status === 'complete' && prevStatus !== 'complete') {
+      if (!skipEffects) {
+        setShowScanline(true);
+        const timer = setTimeout(() => setShowScanline(false), 700);
+        return () => clearTimeout(timer);
+      }
+    }
+    setPrevStatus(agent.status);
+  }, [agent.status, prevStatus, skipEffects]);
+
+  // Auto-expand on complete
+  useEffect(() => {
+    if (agent.status === 'complete' && agent.output != null) {
+      setExpanded(true);
+    }
+  }, [agent.status, agent.output]);
 
   const elapsed =
     agent.startTime && agent.endTime
       ? ((agent.endTime - agent.startTime) / 1000).toFixed(1)
-      : null
+      : null;
+
+  // Processing glow styles
+  const isProcessing = agent.status === 'processing';
+  const isError = agent.status === 'error';
+  const glowClass = isProcessing && !skipEffects ? 'animate-pulse-glow' : '';
+  const shakeClass = isError ? 'animate-shake' : '';
+
+  const glowStyle: React.CSSProperties =
+    isProcessing && !skipEffects
+      ? { '--glow-color': hex + '40' } as React.CSSProperties
+      : isError
+        ? { '--glow-color': 'rgba(239,68,68,0.3)' } as React.CSSProperties
+        : {};
 
   return (
-    <div
-      className={`bg-dark-surface/80 backdrop-blur-xl rounded-2xl border p-4 ${border.className ?? ''}`}
-      style={border.style}
+    <motion.div
+      variants={cardVariants}
+      animate={agent.status}
+      transition={{ type: 'tween', duration: 0.3 }}
+      className={`relative overflow-hidden bg-dark-surface/80 backdrop-blur-xl rounded-2xl border p-4 ${border.className} ${glowClass} ${shakeClass}`}
+      style={{ ...border.style, ...glowStyle }}
     >
+      {/* Scanline sweep on completion */}
+      {showScanline && (
+        <div
+          className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl"
+          aria-hidden="true"
+        >
+          <div
+            className="absolute inset-x-0 h-[2px] animate-scanline"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${hex}, transparent)`,
+              boxShadow: `0 0 12px 2px ${hex}60`,
+            }}
+          />
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex justify-between items-center">
-        <div>
+        <div className="flex items-center gap-2">
           <span className="font-mono text-sm font-bold text-white">
             {agent.name}
           </span>
-          <span className="ml-2 text-text-secondary text-xs font-sans">
+          {agent.status === 'complete' && (
+            <AnimatedCheckmark color={hex} size={20} />
+          )}
+          <span className="text-text-secondary text-xs font-sans">
             {agent.role}
           </span>
         </div>
@@ -70,7 +139,7 @@ export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
         </div>
       </div>
 
-      {/* Output toggle */}
+      {/* Output toggle + animated expand */}
       {agent.status === 'complete' && agent.output != null && (
         <>
           <button
@@ -81,11 +150,43 @@ export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
           >
             {expanded ? 'Hide Output' : 'Show Output'}
           </button>
-          {expanded && (
-            <pre className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary overflow-x-auto max-h-[300px] overflow-y-auto">
-              {JSON.stringify(agent.output, null, 2)}
-            </pre>
-          )}
+          <AnimatePresence>
+            {expanded && (
+              <motion.div
+                key="output"
+                initial={
+                  skipEffects
+                    ? { opacity: 0 }
+                    : {
+                        opacity: 0,
+                        y: -10,
+                        scale: 0.95,
+                        filter: 'brightness(2) saturate(0)',
+                      }
+                }
+                animate={
+                  skipEffects
+                    ? { opacity: 1 }
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        filter: 'brightness(1) saturate(1)',
+                      }
+                }
+                exit={{ opacity: 0, y: -10 }}
+                transition={
+                  skipEffects
+                    ? { duration: 0.15 }
+                    : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+                }
+              >
+                <pre className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary overflow-x-auto max-h-[300px] overflow-y-auto">
+                  {JSON.stringify(agent.output, null, 2)}
+                </pre>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </>
       )}
 
@@ -102,6 +203,6 @@ export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
           </button>
         </>
       )}
-    </div>
-  )
+    </motion.div>
+  );
 }
