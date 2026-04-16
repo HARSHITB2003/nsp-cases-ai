@@ -114,7 +114,7 @@ function Particles({ count }: { count: number }) {
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            array={positions}
+            args={[positions, 3]}
             count={count}
             itemSize={3}
           />
@@ -132,7 +132,7 @@ function Particles({ count }: { count: number }) {
         <bufferGeometry ref={lineGeoRef}>
           <bufferAttribute
             attach="attributes-position"
-            array={linePositions}
+            args={[linePositions, 3]}
             count={linePositions.length / 3}
             itemSize={3}
           />

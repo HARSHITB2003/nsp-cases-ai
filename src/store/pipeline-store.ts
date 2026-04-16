@@ -139,9 +139,9 @@ export const usePipelineStore = create<PipelineStore>()((set, get) => ({
       } catch (err) {
         const error = err as Error;
 
-        if (err != null && typeof err === 'object' && 'status' in err && (err as any).status === 429) {
+        if (err != null && typeof err === 'object' && 'status' in err && (err as Record<string, unknown>).status === 429) {
           const retryAfter = parseInt(
-            (err.headers?.['retry-after'] as string) ?? '60',
+            (String((err as Record<string, any>).headers?.['retry-after'] ?? '60')),
             10
           );
           set({
@@ -216,9 +216,9 @@ export const usePipelineStore = create<PipelineStore>()((set, get) => ({
     } catch (err) {
       const error = err as Error;
 
-      if (err != null && typeof err === 'object' && 'status' in err && (err as any).status === 429) {
+      if (err != null && typeof err === 'object' && 'status' in err && (err as Record<string, unknown>).status === 429) {
         const retryAfter = parseInt(
-          (err.headers?.['retry-after'] as string) ?? '60',
+          (String((err as Record<string, any>).headers?.['retry-after'] ?? '60')),
           10
         );
         set({
