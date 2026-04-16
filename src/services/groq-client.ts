@@ -1,10 +1,24 @@
-import Groq from 'groq-sdk';
+let _groq: any = null;
+let _GroqModule: any = null;
 
-export const groq = new Groq({
-  apiKey: import.meta.env.VITE_GROQ_API_KEY,
-  dangerouslyAllowBrowser: true,
-  maxRetries: 0,
-});
+async function getGroq() {
+  const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+  if (!apiKey) {
+    throw new Error('Set VITE_GROQ_API_KEY in .env to use the pipeline.');
+  }
+  if (!_groq) {
+    if (!_GroqModule) {
+      _GroqModule = await import('groq-sdk');
+    }
+    const Groq = _GroqModule.default;
+    _groq = new Groq({
+      apiKey,
+      dangerouslyAllowBrowser: true,
+      maxRetries: 0,
+    });
+  }
+  return _groq;
+}
 
 export async function callGroq(
   systemPrompt: string,
@@ -15,6 +29,7 @@ export async function callGroq(
 
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
+      const groq = await getGroq();
       const completion = await groq.chat.completions.create({
         model: 'llama-3.3-70b-versatile',
         messages: [
@@ -28,14 +43,13 @@ export async function callGroq(
       const content = completion.choices[0]?.message?.content;
       if (!content) throw new Error('Empty response from Groq');
 
-      // Validate it parses as JSON
       JSON.parse(content);
       return content;
     } catch (err) {
       lastError = err as Error;
 
       // Don't retry rate limits — bubble up for cooldown UI
-      if (err instanceof Groq.APIError && err.status === 429) {
+      if (err != null && typeof err === 'object' && 'status' in err && (err as any).status === 429) {
         throw err;
       }
 

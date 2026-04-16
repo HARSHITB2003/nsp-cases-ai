@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import Groq from 'groq-sdk';
 import type {
   AgentState,
   PipelineStatus,
@@ -135,7 +134,7 @@ export const usePipelineStore = create<PipelineStore>()((set, get) => ({
       } catch (err) {
         const error = err as Error;
 
-        if (err instanceof Groq.APIError && err.status === 429) {
+        if (err != null && typeof err === 'object' && 'status' in err && (err as any).status === 429) {
           const retryAfter = parseInt(
             (err.headers?.['retry-after'] as string) ?? '60',
             10
@@ -212,7 +211,7 @@ export const usePipelineStore = create<PipelineStore>()((set, get) => ({
     } catch (err) {
       const error = err as Error;
 
-      if (err instanceof Groq.APIError && err.status === 429) {
+      if (err != null && typeof err === 'object' && 'status' in err && (err as any).status === 429) {
         const retryAfter = parseInt(
           (err.headers?.['retry-after'] as string) ?? '60',
           10
