@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import type { AgentState, AgentId } from '../../services/agents/types';
+import type { AgentState, AgentId, ComplexityEstimate, DraftResponse } from '../../services/agents/types';
 import { AnimatedCheckmark } from './AnimatedCheckmark';
+import { ConfidenceRing } from './ConfidenceRing';
+import { ComplexityGauge } from './ComplexityGauge';
+import { TypingText } from './TypingText';
 import { useReducedMotion, useIsMobile } from '../../hooks/useReducedMotion';
 
 interface AgentCardProps {
@@ -181,9 +184,32 @@ export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
                     : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }
               >
-                <pre className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary overflow-x-auto max-h-[300px] overflow-y-auto">
-                  {JSON.stringify(agent.output, null, 2)}
-                </pre>
+                {agent.id === 'estimator' ? (
+                  <div className="mt-3 bg-dark-bg rounded-xl p-3">
+                    <div className="flex items-center gap-4">
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-xs font-mono text-text-secondary">Confidence</span>
+                        <ConfidenceRing score={(agent.output as ComplexityEstimate).confidence_score} />
+                      </div>
+                      <div className="flex-1 space-y-2">
+                        <span className="text-xs font-mono text-text-secondary block">Complexity</span>
+                        <ComplexityGauge score={(agent.output as ComplexityEstimate).complexity_score} />
+                        <div className="flex gap-3 mt-2 text-xs font-mono text-text-secondary">
+                          <span>Build: {(agent.output as ComplexityEstimate).build_time_days}d</span>
+                          <span>Tier: {(agent.output as ComplexityEstimate).cost_tier}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : agent.id === 'drafter' ? (
+                  <div className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary max-h-[300px] overflow-y-auto whitespace-pre-wrap">
+                    <TypingText text={(agent.output as DraftResponse).email_body} />
+                  </div>
+                ) : (
+                  <pre className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary overflow-x-auto max-h-[300px] overflow-y-auto">
+                    {JSON.stringify(agent.output, null, 2)}
+                  </pre>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
