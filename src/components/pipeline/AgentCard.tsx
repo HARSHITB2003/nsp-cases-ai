@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import type { AgentState, AgentId, ComplexityEstimate, DraftResponse } from '../../services/agents/types';
+import type { AgentState, AgentId, ParsedEmail, ProductRecommendation, ComplexityEstimate, DraftResponse } from '../../services/agents/types';
 import { AnimatedCheckmark } from './AnimatedCheckmark';
 import { ConfidenceRing } from './ConfidenceRing';
 import { ComplexityGauge } from './ComplexityGauge';
@@ -38,6 +38,169 @@ function getBorderClass(status: AgentState['status'], hex: string) {
     case 'error':
       return { className: 'border-red-500/50', style: undefined };
   }
+}
+
+const urgencyColors = { low: '#00ff88', medium: '#ff9f1c', high: '#ef4444' } as const;
+
+function ParserOutput({ data, hex }: { data: ParsedEmail; hex: string }) {
+  return (
+    <div className="mt-3 bg-dark-bg rounded-xl p-3 space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <p className="text-xs font-mono text-text-secondary">From</p>
+          <p className="text-sm text-white truncate">{data.sender}</p>
+        </div>
+        <span
+          className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider"
+          style={{ color: urgencyColors[data.urgency], backgroundColor: urgencyColors[data.urgency] + '1A' }}
+        >
+          {data.urgency}
+        </span>
+      </div>
+      <div>
+        <p className="text-xs font-mono text-text-secondary">Subject</p>
+        <p className="text-sm text-white">{data.subject}</p>
+      </div>
+      <div>
+        <p className="text-xs font-mono text-text-secondary mb-1">Products ({data.products.length})</p>
+        <div className="space-y-1">
+          {data.products.map((p, i) => (
+            <div key={i} className="flex items-center gap-2 text-xs">
+              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: hex }} />
+              <span className="text-white">{p.name}</span>
+              {p.quantity > 1 && <span className="text-text-secondary">×{p.quantity}</span>}
+              {p.details && <span className="text-text-secondary truncate">— {p.details}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+      {data.special_requests.length > 0 && (
+        <div>
+          <p className="text-xs font-mono text-text-secondary mb-1">Special Requests</p>
+          {data.special_requests.map((r, i) => (
+            <p key={i} className="text-xs text-white/70 pl-2 border-l border-white/10">{r}</p>
+          ))}
+        </div>
+      )}
+      <p className="text-xs text-text-secondary italic">{data.summary}</p>
+    </div>
+  );
+}
+
+function SpecialistOutput({ data, hex }: { data: ProductRecommendation; hex: string }) {
+  return (
+    <div className="mt-3 bg-dark-bg rounded-xl p-3 space-y-3 max-h-[300px] overflow-y-auto">
+      {data.recommendations.map((rec, i) => (
+        <div key={i} className="space-y-1.5 pb-3 border-b border-white/[0.06] last:border-0 last:pb-0">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: hex }} />
+            <span className="text-sm text-white font-medium">{rec.product_name}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 pl-3.5 text-xs">
+            <div>
+              <span className="text-text-secondary">Type: </span>
+              <span className="text-white/80">{rec.case_type}</span>
+            </div>
+            <div>
+              <span className="text-text-secondary">Material: </span>
+              <span className="text-white/80">{rec.material}</span>
+            </div>
+            <div>
+              <span className="text-text-secondary">Foam: </span>
+              <span className="text-white/80">{rec.foam_type}</span>
+            </div>
+            <div>
+              <span className="text-text-secondary">Hardware: </span>
+              <span className="text-white/80">{rec.hardware}</span>
+            </div>
+            {rec.ip_rating && (
+              <div>
+                <span className="text-text-secondary">IP Rating: </span>
+                <span className="text-white/80">{rec.ip_rating}</span>
+              </div>
+            )}
+            {rec.estimated_dimensions && (
+              <div>
+                <span className="text-text-secondary">Size: </span>
+                <span className="text-white/80">{rec.estimated_dimensions}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+      {data.notes && (
+        <p className="text-xs text-text-secondary italic pt-1">{data.notes}</p>
+      )}
+    </div>
+  );
+}
+
+function EstimatorOutput({ data }: { data: ComplexityEstimate }) {
+  return (
+    <div className="mt-3 bg-dark-bg rounded-xl p-3 space-y-3">
+      <div className="flex items-center gap-4">
+        <div className="flex flex-col items-center gap-1">
+          <span className="text-xs font-mono text-text-secondary">Confidence</span>
+          <ConfidenceRing score={data.confidence_score} />
+        </div>
+        <div className="flex-1 space-y-2">
+          <span className="text-xs font-mono text-text-secondary block">Complexity</span>
+          <ComplexityGauge score={data.complexity_score} />
+          <div className="flex gap-3 mt-2 text-xs font-mono text-text-secondary">
+            <span>Build: {data.build_time_days}d</span>
+            <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-white/80 uppercase text-[10px] tracking-wider">{data.cost_tier}</span>
+          </div>
+        </div>
+      </div>
+      {data.factors.length > 0 && (
+        <div className="pt-2 border-t border-white/[0.06]">
+          <p className="text-xs font-mono text-text-secondary mb-1">Factors</p>
+          <div className="flex flex-wrap gap-1.5">
+            {data.factors.map((f, i) => (
+              <span key={i} className="px-2 py-0.5 rounded-full bg-white/[0.06] text-[10px] text-white/70">{f}</span>
+            ))}
+          </div>
+        </div>
+      )}
+      {data.summary && <p className="text-xs text-text-secondary italic">{data.summary}</p>}
+    </div>
+  );
+}
+
+function DrafterOutput({ data, hex }: { data: DraftResponse; hex: string }) {
+  return (
+    <div className="mt-3 bg-dark-bg rounded-xl p-3 space-y-3 max-h-[300px] overflow-y-auto">
+      <div>
+        <p className="text-xs font-mono text-text-secondary">Subject</p>
+        <p className="text-sm text-white">{data.email_subject}</p>
+      </div>
+      <div className="text-xs text-white/80 whitespace-pre-wrap leading-relaxed">
+        <TypingText text={data.email_body} />
+      </div>
+      {data.key_points.length > 0 && (
+        <div className="pt-2 border-t border-white/[0.06]">
+          <p className="text-xs font-mono text-text-secondary mb-1">Key Points</p>
+          {data.key_points.map((p, i) => (
+            <div key={i} className="flex items-start gap-2 text-xs text-white/70">
+              <span className="w-1 h-1 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: hex }} />
+              {p}
+            </div>
+          ))}
+        </div>
+      )}
+      {data.follow_up_actions.length > 0 && (
+        <div className="pt-2 border-t border-white/[0.06]">
+          <p className="text-xs font-mono text-text-secondary mb-1">Follow-up</p>
+          {data.follow_up_actions.map((a, i) => (
+            <p key={i} className="text-xs text-white/60 pl-2 border-l border-white/10">{a}</p>
+          ))}
+        </div>
+      )}
+      <div className="flex items-center gap-2 text-[10px] font-mono text-text-secondary pt-1">
+        <span>Tone: {data.tone}</span>
+      </div>
+    </div>
+  );
 }
 
 export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
@@ -184,27 +347,14 @@ export function AgentCard({ agent, index, onRetry }: AgentCardProps) {
                     : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }
               >
-                {agent.id === 'estimator' ? (
-                  <div className="mt-3 bg-dark-bg rounded-xl p-3">
-                    <div className="flex items-center gap-4">
-                      <div className="flex flex-col items-center gap-1">
-                        <span className="text-xs font-mono text-text-secondary">Confidence</span>
-                        <ConfidenceRing score={(agent.output as ComplexityEstimate).confidence_score} />
-                      </div>
-                      <div className="flex-1 space-y-2">
-                        <span className="text-xs font-mono text-text-secondary block">Complexity</span>
-                        <ComplexityGauge score={(agent.output as ComplexityEstimate).complexity_score} />
-                        <div className="flex gap-3 mt-2 text-xs font-mono text-text-secondary">
-                          <span>Build: {(agent.output as ComplexityEstimate).build_time_days}d</span>
-                          <span>Tier: {(agent.output as ComplexityEstimate).cost_tier}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                {agent.id === 'parser' ? (
+                  <ParserOutput data={agent.output as ParsedEmail} hex={hex} />
+                ) : agent.id === 'specialist' ? (
+                  <SpecialistOutput data={agent.output as ProductRecommendation} hex={hex} />
+                ) : agent.id === 'estimator' ? (
+                  <EstimatorOutput data={agent.output as ComplexityEstimate} />
                 ) : agent.id === 'drafter' ? (
-                  <div className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary max-h-[300px] overflow-y-auto whitespace-pre-wrap">
-                    <TypingText text={(agent.output as DraftResponse).email_body} />
-                  </div>
+                  <DrafterOutput data={agent.output as DraftResponse} hex={hex} />
                 ) : (
                   <pre className="mt-3 bg-dark-bg rounded-xl p-3 text-xs font-mono text-text-secondary overflow-x-auto max-h-[300px] overflow-y-auto">
                     {JSON.stringify(agent.output, null, 2)}
