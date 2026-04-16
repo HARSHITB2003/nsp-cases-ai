@@ -56,11 +56,11 @@ Plans:
   2. Animated connection line fills progressively between agent cards as each agent completes, with 500ms delay between agents making orchestration watchable
   3. Confidence score renders as an animated SVG ring (color-coded by value) and complexity score renders as a segmented horizontal gauge
   4. Page loads with staggered Framer Motion animations; all animations use only transform/opacity (GPU-accelerated); mobile below 768px gets reduced particles and simplified animations
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Agent card states, glows, connection line, and pipeline delay
-- [ ] 03-02: Gauges, typing animations, Framer Motion effects, and mobile animation reduction
+- [ ] 03-01-PLAN.md — Agent card state animations, particle stream connections, pipeline delay, checkmarks
+- [ ] 03-02-PLAN.md — Score gauges, typing animation, cinematic page load, button effects
 
 ### Phase 4: Results, Polish & Ship
 **Goal**: User gets a complete final report with copy functionality, the app is deployed live on Vercel with a professional README
