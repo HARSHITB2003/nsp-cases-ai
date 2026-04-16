@@ -32,9 +32,9 @@
 - [x] **VIZ-02**: Agent cards have unique glow colors — Cyan (#00e5ff), Purple (#a855f7), Amber (#ff9f1c), Green (#00ff88)
 - [x] **VIZ-03**: Animated vertical connection line between agent cards that fills progressively as agents complete
 - [x] **VIZ-04**: Each agent card expands to show structured JSON output when complete
-- [ ] **VIZ-05**: Character-by-character typing animation for AI output text
-- [ ] **VIZ-06**: Confidence score displayed as animated SVG circular progress ring (color shifts: red <40, amber 40-70, green >70)
-- [ ] **VIZ-07**: Complexity score displayed as animated horizontal gauge with 10 segments
+- [x] **VIZ-05**: Character-by-character typing animation for AI output text
+- [x] **VIZ-06**: Confidence score displayed as animated SVG circular progress ring (color shifts: red <40, amber 40-70, green >70)
+- [x] **VIZ-07**: Complexity score displayed as animated horizontal gauge with 10 segments
 - [x] **VIZ-08**: Per-agent error state with retry button on failure
 
 ### Design & Theme
@@ -55,10 +55,10 @@
 
 ### Animations
 
-- [ ] **ANIM-01**: Staggered page load animations with Framer Motion (opacity + translateY, cubic-bezier easing)
+- [x] **ANIM-01**: Staggered page load animations with Framer Motion (opacity + translateY, cubic-bezier easing)
 - [x] **ANIM-02**: Processing agent card: pulsing box-shadow glow animation (1.5s infinite)
 - [x] **ANIM-03**: Complete agent card: smooth expand to reveal output (opacity + translateY, not height)
-- [ ] **ANIM-04**: Run button: hover scale(1.02) + glow, click scale(0.98), loading state with spinner + "Agents Processing..."
+- [x] **ANIM-04**: Run button: hover scale(1.02) + glow, click scale(0.98), loading state with spinner + "Agents Processing..."
 - [x] **ANIM-05**: Only animate transform and opacity properties (GPU-accelerated) — never width, height, or backdrop-filter
 
 ### Results & Output
@@ -133,9 +133,9 @@
 | VIZ-02 | Phase 3 | Complete |
 | VIZ-03 | Phase 3 | Complete |
 | VIZ-04 | Phase 3 | Complete |
-| VIZ-05 | Phase 3 | Pending |
-| VIZ-06 | Phase 3 | Pending |
-| VIZ-07 | Phase 3 | Pending |
+| VIZ-05 | Phase 3 | Complete |
+| VIZ-06 | Phase 3 | Complete |
+| VIZ-07 | Phase 3 | Complete |
 | VIZ-08 | Phase 3 | Complete |
 | UI-01 | Phase 1 | Pending |
 | UI-02 | Phase 1 | Pending |
@@ -147,10 +147,10 @@
 | 3D-02 | Phase 1 | Complete |
 | 3D-03 | Phase 1 | Complete |
 | 3D-04 | Phase 1 | Complete |
-| ANIM-01 | Phase 3 | Pending |
+| ANIM-01 | Phase 3 | Complete |
 | ANIM-02 | Phase 3 | Complete |
 | ANIM-03 | Phase 3 | Complete |
-| ANIM-04 | Phase 3 | Pending |
+| ANIM-04 | Phase 3 | Complete |
 | ANIM-05 | Phase 3 | Complete |
 | OUT-01 | Phase 4 | Pending |
 | OUT-02 | Phase 4 | Pending |
